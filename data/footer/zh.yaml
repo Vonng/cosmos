@@ -1,0 +1,29 @@
+brand:
+  name: 宇宙的计算本质
+  tagline: '**假如你是宇宙架构师** · 从计算约束倒推物理定律'
+  slogan: 物理学拿走的从来不是一致性，而是免费的全局视角。
+columns:
+  - title: 核心导览
+    links:
+      - { label: 总宣言, url: manifesto/ }
+      - { label: 架构总蓝图, url: blueprint/ }
+      - { label: 交互实验室, url: labs/ }
+      - { label: 通论 · 架构师总纲, url: synthesis/ }
+  - title: 底层协议（卷一至卷三）
+    links:
+      - { label: 卷一 · 相对论与时空, url: relativity/ }
+      - { label: 卷二 · 量子力学与状态机, url: quantum/ }
+      - { label: 卷三 · 规范场与账本, url: fields/ }
+      - { label: 为什么要有光速？, url: relativity/speed-of-light/ }
+  - title: 演化与边界（卷四至卷七）
+    links:
+      - { label: 卷四 · 热力学与信息, url: thermodynamics/ }
+      - { label: 卷五 · 复杂性与涌现, url: complexity/ }
+      - { label: 卷六 · 引力与全息, url: gravity/ }
+      - { label: 卷七 · 宇宙学与初态, url: cosmology/ }
+  - title: 渊源与项目
+    links:
+      - { label: 原文：宇宙架构师, url: 'https://vonng.com/db/universe-architect/', external: true }
+      - { label: 赛博经藏, url: 'https://dharma.vonng.com/', external: true }
+      - { label: GitHub 源码, url: 'https://github.com/Vonng/cosmos', external: true }
+      - { label: llms.txt, url: llms.txt }

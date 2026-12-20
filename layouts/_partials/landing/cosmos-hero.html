@@ -1,0 +1,86 @@
+{{- $page := .page -}}
+{{- $hero := .data -}}
+{{- $id := .id -}}
+{{- $orbit := $hero.orbit | default dict -}}
+{{- $center := $orbit.center | default dict -}}
+{{- $items := $orbit.items | default slice -}}
+{{- $page.Store.Set "hasCosmosLab" true -}}
+<section id="{{ $id }}" class="cs-hero" aria-labelledby="{{ $id }}-title">
+  <div class="td-site-container">
+    <div class="cs-hero__grid">
+      <div class="cs-hero__copy">
+        {{- with $hero.eyebrow }}
+        <p class="cs-hero__eyebrow">
+          <i class="fa-solid fa-atom" aria-hidden="true"></i>
+          <span>{{ . }}</span>
+        </p>
+        {{- end }}
+        <h1 class="cs-hero__title" id="{{ $id }}-title">
+          {{ $hero.title | default $page.Site.Title }}
+          {{- with $hero.subtitle }}
+          <span class="cs-hero__subtitle">{{ . }}</span>
+          {{- end }}
+        </h1>
+        {{- with $hero.lead }}
+        <p class="cs-hero__lead">{{ . }}</p>
+        {{- end }}
+        {{- with $hero.actions }}
+        <div class="cs-hero__actions">
+          {{- range . }}
+            {{- $url := partial "landing/url.html" (dict "page" $page "value" (.url | default .href)) -}}
+            {{- if $url }}
+          <a class="td-landing-button td-landing-button--{{ .style | default "ghost" }}" href="{{ $url }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+            {{- with .icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}
+            <span>{{ .label }}</span>
+          </a>
+            {{- end }}
+          {{- end }}
+        </div>
+        {{- end }}
+        {{- with $hero.note }}
+        <p class="cs-hero__note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ . }}</p>
+        {{- end }}
+      </div>
+
+      {{- if $items }}
+      <div class="cs-orbit-panel" data-cosmos-orbit>
+        <svg class="cs-orbit-svg" viewBox="0 0 600 600" role="img" aria-labelledby="{{ $id }}-orbit-title {{ $id }}-orbit-desc">
+          <title id="{{ $id }}-orbit-title">{{ $orbit.title | default "宇宙架构轨道图" }}</title>
+          <desc id="{{ $id }}-orbit-desc">{{ $orbit.desc | default "八个核心节点环绕宇宙计算引擎" }}</desc>
+          <circle class="cs-orbit__plate" cx="300" cy="300" r="286"></circle>
+          <circle class="cs-orbit__wave cs-orbit__wave--1" cx="300" cy="300" r="275"></circle>
+          <circle class="cs-orbit__wave cs-orbit__wave--2" cx="300" cy="300" r="275"></circle>
+          <circle class="cs-orbit__wave cs-orbit__wave--3" cx="300" cy="300" r="275"></circle>
+          <circle class="cs-orbit__ring" cx="300" cy="300" r="224"></circle>
+          <circle class="cs-orbit__ring cs-orbit__ring--dashed cs-orbit__ring--spin" cx="300" cy="300" r="142"></circle>
+          {{- range $items }}
+          <line class="cs-orbit__spoke" x1="300" y1="300" x2="{{ .x }}" y2="{{ .y }}"></line>
+          {{- end }}
+          {{- range $idx, $item := $items }}
+            {{- $href := partial "landing/url.html" (dict "page" $page "value" $item.url) -}}
+          <a class="cs-orbit__node" href="{{ $href }}" aria-label="{{ $item.label }}" data-orbit-label="{{ $item.label }}" data-orbit-question="{{ $item.question }}"{{ if eq $idx 1 }} data-active="true"{{ end }}>
+            <g transform="translate({{ $item.x }} {{ $item.y }})">
+              <circle cx="0" cy="0" r="46"></circle>
+              <text class="cs-orbit__node-meta" x="0" y="-9" text-anchor="middle">{{ $item.meta }}</text>
+              <text class="cs-orbit__node-mark" x="0" y="18" text-anchor="middle">{{ $item.mark }}</text>
+            </g>
+          </a>
+          {{- end }}
+          <g class="cs-orbit__core">
+            <circle cx="300" cy="300" r="94"></circle>
+            <text class="cs-orbit__core-kicker" x="300" y="266" text-anchor="middle">{{ $center.kicker | default "COSMOS" }}</text>
+            <text class="cs-orbit__core-title" x="300" y="308" text-anchor="middle">{{ $center.title | default "宇宙引擎" }}</text>
+            <text class="cs-orbit__core-sub" x="300" y="340" text-anchor="middle">{{ $center.sub | default "七卷架构" }}</text>
+          </g>
+        </svg>
+        <div class="cs-orbit-bar">
+          <div class="cs-orbit-bar__readout" data-orbit-readout aria-live="polite">
+            <strong>卷一 · 相对论与时空</strong>：为什么要有光速？限速如何把全局同步拆成局域分片？
+          </div>
+          <button type="button" class="cs-orbit-bar__btn" data-orbit-toggle>暂停波纹</button>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

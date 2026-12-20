@@ -1,0 +1,6 @@
+{{- if or .IsHome (.Store.Get "hasCosmosLab") -}}
+  {{- with resources.Get "js/cosmos-labs.js" -}}
+    {{- $script := . | minify | fingerprint -}}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- end -}}
+{{- end -}}

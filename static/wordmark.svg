@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 36" role="img" aria-labelledby="cs-wm-title cs-wm-desc">
+  <title id="cs-wm-title">宇宙的计算本质 · Computational Cosmos</title>
+  <desc id="cs-wm-desc">宇宙的计算本质字标</desc>
+  <defs>
+    <linearGradient id="cs-wm-grad" x1="0" y1="4" x2="208" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563a8"/>
+      <stop offset="1" stop-color="#c97b36"/>
+    </linearGradient>
+  </defs>
+  <text x="0" y="21" fill="url(#cs-wm-grad)" font-family="Charter, Iowan Old Style, Source Han Serif SC, Songti SC, Noto Serif SC, serif" font-size="20" font-weight="700" letter-spacing="1.6">宇宙的计算本质</text>
+  <text x="1" y="33" fill="#6b7a8f" font-family="IBM Plex Mono, SFMono-Regular, monospace" font-size="8.5" font-weight="600" letter-spacing="1.8">COMPUTATIONAL COSMOS</text>
+</svg>

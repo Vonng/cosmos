@@ -1,0 +1,56 @@
+{{- $page := .page -}}
+{{- $data := .data -}}
+{{- $id := .id -}}
+{{- $page.Store.Set "hasCosmosLab" true -}}
+<section id="{{ $id }}" class="td-landing-section cs-sandbox-section" aria-labelledby="{{ $id }}-title">
+  <div class="td-site-container">
+    <div class="cs-sandbox-head">
+      {{- with $data.eyebrow }}<p class="cs-kicker">{{ . }}</p>{{ end }}
+      {{- with $data.title }}<h2 id="{{ $id }}-title" class="cs-sandbox-title">{{ . }}</h2>{{ end }}
+      {{- with $data.desc }}<p class="cs-sandbox-desc">{{ . }}</p>{{ end }}
+    </div>
+    <figure class="cs-lab cs-lab--home" data-cosmos-lab="light-sharding" data-lab-compact="true">
+      <figcaption class="cs-lab__header">
+        <div class="cs-lab__title-row">
+          <span class="cs-lab__badge">实时仿真 · 光速分片</span>
+          <strong class="cs-lab__title">牛顿全局锁（c = ∞）vs 爱因斯坦局域光锥（有限 c）</strong>
+        </div>
+        <p class="cs-lab__hint">点击网格任意单元注入一次物理事件，或切换右侧同步模式，实时观察通信复杂度与波前扩散。</p>
+      </figcaption>
+      <div class="cs-lab__controls" role="group" aria-label="光速分片仿真控件">
+        <div class="cs-lab__btn-group">
+          <button type="button" class="cs-btn is-active" data-action="mode-einstein" aria-pressed="true">爱因斯坦分片（有限 c）</button>
+          <button type="button" class="cs-btn" data-action="mode-newton" aria-pressed="false">牛顿全局同步（c = ∞）</button>
+        </div>
+        <label class="cs-range">
+          <span>信号速度 c</span>
+          <input type="range" min="1" max="6" step="1" value="2" data-param="speed">
+          <output data-out="speed">2 格/步</output>
+        </label>
+        <div class="cs-lab__btn-group">
+          <button type="button" class="cs-btn" data-action="toggle-play">暂停</button>
+          <button type="button" class="cs-btn" data-action="pulse">随机事件</button>
+          <button type="button" class="cs-btn" data-action="reset">重置</button>
+        </div>
+      </div>
+      <div class="cs-lab__stage">
+        <canvas class="cs-lab__canvas" width="760" height="320" aria-label="光速分片与邻域边界交换交互画布"></canvas>
+      </div>
+      <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+        <div class="cs-metric"><span>单步通信模式</span><strong data-stat="mode">邻域 Halo 交换</strong></div>
+        <div class="cs-metric"><span>单步边数复杂度</span><strong data-stat="cost">O(4N) · 局域</strong></div>
+        <div class="cs-metric"><span>当前演化步数</span><strong data-stat="tick">0</strong></div>
+        <div class="cs-metric"><span>安全 Lookahead</span><strong data-stat="lookahead">开启</strong></div>
+      </div>
+      <noscript>
+        <p class="cs-lab__noscript">开启 JavaScript 后，可在此交互对比牛顿瞬时全局同步（每步全网 O(N²) 广播）与有限光速局域分片（每步仅与紧邻边界 Halo 交换）。</p>
+      </noscript>
+    </figure>
+    {{- with $data.more_url }}
+      {{- $href := partial "landing/url.html" (dict "page" $page "value" .) -}}
+    <p class="cs-sandbox-more">
+      <a href="{{ $href }}">{{ $data.more_label | default "进入完整篇章" }} <span aria-hidden="true">→</span></a>
+    </p>
+    {{- end }}
+  </div>
+</section>

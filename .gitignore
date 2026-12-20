@@ -1,0 +1,8 @@
+public/
+resources/
+.hugo_build.lock
+.wrangler/
+.DS_Store
+*.swp
+*.swo
+tmp/

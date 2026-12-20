@@ -1,0 +1,441 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   宇宙的计算本质 · 品牌令牌与站点样式（仅依赖 OINK 公开令牌与 .cs-* 作用域）
+   ========================================================================== */
+
+:root {
+  --cs-cobalt: #1d4e89;
+  --cs-cobalt-soft: rgba(29, 78, 137, 0.12);
+  --cs-copper: #a85d24;
+  --cs-copper-soft: rgba(168, 93, 36, 0.12);
+  --cs-surface: var(--bs-tertiary-bg, #f4f2ec);
+  --cs-surface-alt: var(--bs-secondary-bg, #ece8df);
+  --cs-line: var(--bs-border-color, rgba(29, 78, 137, 0.18));
+  --cs-ink: var(--bs-body-color, #1f1e1c);
+  --cs-muted: var(--bs-secondary-color, #5c5852);
+  --td-brand-copper: #a85d24;
+  --td-brand-copper-dim: rgba(168, 93, 36, 0.52);
+  --td-brand-mark-from: #1d4e89;
+  --td-brand-mark-to: #a85d24;
+}
+
+[data-bs-theme="dark"],
+[data-td-preset="paper"][data-bs-theme="dark"],
+[data-td-preset="slate"][data-bs-theme="dark"],
+[data-td-preset="github"][data-bs-theme="dark"],
+[data-td-preset="ink"][data-bs-theme="dark"],
+[data-td-preset="news"][data-bs-theme="dark"],
+[data-td-preset="terminal"][data-bs-theme="dark"] {
+  --cs-cobalt: #7cb5f2;
+  --cs-cobalt-soft: rgba(124, 181, 242, 0.15);
+  --cs-copper: #e6a15c;
+  --cs-copper-soft: rgba(230, 161, 92, 0.15);
+  --td-brand-copper: #e6a15c;
+  --td-brand-copper-dim: rgba(230, 161, 92, 0.55);
+  --td-brand-mark-from: #7cb5f2;
+  --td-brand-mark-to: #e6a15c;
+}
+
+/* 顶栏字标在桌面端适当增高，保持与图标协调 */
+@media (min-width: 992px) {
+  .td-site-header .td-nav-wordmark {
+    height: 24px;
+  }
+}
+
+/* 正文编排辅助组件 */
+.cs-kicker {
+  margin: 0 0 0.65rem;
+  color: var(--cs-copper);
+  font-family: var(--td-meta-font-family, var(--td-code-font-family, monospace));
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.cs-thesis {
+  margin: 1.4rem 0 1.8rem;
+  padding: 1.05rem 1.25rem;
+  border-left: 3px solid var(--cs-cobalt);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: var(--cs-cobalt-soft);
+}
+
+.cs-thesis__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--cs-cobalt);
+  font-family: var(--td-meta-font-family, var(--td-code-font-family, monospace));
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cs-thesis > p:last-child {
+  margin-bottom: 0;
+}
+
+.cs-boundary {
+  margin: 1.6rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--cs-line);
+  border-left: 3px solid var(--cs-copper);
+  border-radius: 0.55rem;
+  background: var(--cs-surface);
+}
+
+.cs-boundary__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.cs-tier {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--td-meta-font-family, var(--td-code-font-family, monospace));
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cs-tier--a {
+  background: var(--cs-cobalt-soft);
+  color: var(--cs-cobalt);
+  border: 1px solid var(--cs-cobalt);
+}
+
+.cs-tier--b {
+  background: var(--cs-copper-soft);
+  color: var(--cs-copper);
+  border: 1px solid var(--cs-copper);
+}
+
+.cs-tier--c {
+  background: var(--cs-surface-alt);
+  color: var(--cs-muted);
+  border: 1px solid var(--cs-line);
+}
+
+.cs-boundary > :last-child {
+  margin-bottom: 0;
+}
+
+.cs-reading-note {
+  margin: 1.8rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--cs-line);
+  border-radius: 0.7rem;
+  background: var(--cs-surface);
+}
+
+.cs-reading-note > :last-child {
+  margin-bottom: 0;
+}
+
+.cs-colophon {
+  margin-top: 2.5rem;
+  color: var(--cs-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   首页 Hero 与交互式宇宙轨道图
+   ========================================================================== */
+
+.cs-hero {
+  position: relative;
+  padding: clamp(3rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 4rem);
+  overflow: clip;
+}
+
+.cs-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.cs-hero__copy {
+  max-width: 38rem;
+}
+
+.cs-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  color: var(--cs-copper);
+  font-family: var(--td-meta-font-family, var(--td-code-font-family, monospace));
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.cs-hero__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.3rem, 4.4vw, 3.55rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.cs-hero__subtitle {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--cs-cobalt);
+  font-size: clamp(1.1rem, 1.9vw, 1.45rem);
+  font-weight: 500;
+}
+
+.cs-hero__lead {
+  margin: 0 0 1.4rem;
+  color: var(--cs-muted);
+  font-size: 1.05rem;
+  line-height: 1.78;
+}
+
+.cs-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.cs-hero__note {
+  margin: 0;
+  color: var(--cs-muted);
+  font-size: 0.88rem;
+}
+
+.cs-orbit-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 510px;
+  justify-self: end;
+}
+
+.cs-orbit-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cs-orbit__plate {
+  fill: color-mix(in srgb, var(--cs-surface) 84%, transparent);
+  stroke: var(--cs-line);
+  stroke-width: 1.5;
+}
+
+.cs-orbit__ring {
+  fill: none;
+  stroke: var(--cs-line);
+  stroke-width: 1.4;
+}
+
+.cs-orbit__ring--dashed {
+  stroke-dasharray: 6 8;
+  stroke: var(--td-brand-copper-dim);
+}
+
+.cs-orbit__wave {
+  fill: none;
+  stroke: var(--cs-cobalt);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-origin: 300px 300px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-orbit-panel:not([data-paused="true"]) .cs-orbit__wave {
+    animation: cs-light-ripple 6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  }
+
+  .cs-orbit-panel:not([data-paused="true"]) .cs-orbit__wave--2 {
+    animation-delay: 2s;
+  }
+
+  .cs-orbit-panel:not([data-paused="true"]) .cs-orbit__wave--3 {
+    animation-delay: 4s;
+  }
+
+  .cs-orbit-panel:not([data-paused="true"]) .cs-orbit__ring--spin {
+    transform-origin: 300px 300px;
+    animation: cs-slow-spin 90s linear infinite;
+  }
+}
+
+@keyframes cs-light-ripple {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes cs-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cs-orbit__spoke {
+  stroke: var(--cs-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.cs-orbit__node {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cs-orbit__node circle {
+  fill: var(--bs-body-bg, #faf9f5);
+  stroke: var(--cs-line);
+  stroke-width: 1.8;
+  transition: stroke 160ms ease, fill 160ms ease, stroke-width 160ms ease;
+}
+
+.cs-orbit__node:hover circle,
+.cs-orbit__node:focus-visible circle,
+.cs-orbit__node[data-active="true"] circle {
+  fill: var(--cs-cobalt-soft);
+  stroke: var(--cs-cobalt);
+  stroke-width: 2.8;
+}
+
+.cs-orbit__node:focus-visible {
+  outline: none;
+}
+
+.cs-orbit__node-meta {
+  fill: var(--cs-muted);
+  font-family: var(--td-meta-font-family, monospace);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cs-orbit__node-mark {
+  fill: var(--cs-ink);
+  font-family: var(--td-heading-font-family, serif);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.cs-orbit__core circle {
+  fill: var(--bs-body-bg, #faf9f5);
+  stroke: var(--cs-cobalt);
+  stroke-width: 2.2;
+}
+
+.cs-orbit__core-kicker {
+  fill: var(--cs-copper);
+  font-family: var(--td-meta-font-family, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.cs-orbit__core-title {
+  fill: var(--cs-ink);
+  font-family: var(--td-heading-font-family, serif);
+  font-size: 31px;
+  font-weight: 700;
+}
+
+.cs-orbit__core-sub {
+  fill: var(--cs-muted);
+  font-family: var(--td-meta-font-family, monospace);
+  font-size: 13px;
+}
+
+.cs-orbit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--cs-line);
+  border-radius: 0.55rem;
+  background: var(--cs-surface);
+  font-size: 0.84rem;
+}
+
+.cs-orbit-bar__readout {
+  min-width: 0;
+  color: var(--cs-ink);
+  line-height: 1.45;
+}
+
+.cs-orbit-bar__readout strong {
+  color: var(--cs-cobalt);
+}
+
+.cs-orbit-bar__btn {
+  flex: none;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--cs-line);
+  border-radius: 0.4rem;
+  background: var(--bs-body-bg, transparent);
+  color: var(--cs-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.cs-orbit-bar__btn:hover,
+.cs-orbit-bar__btn:focus-visible {
+  border-color: var(--cs-cobalt);
+  color: var(--cs-cobalt);
+}
+
+/* 首页 Landing 卡片：OINK 1.9.1 已原生支持紧凑整卡点击，此处仅保留品牌图标色 */
+.cs-home-cards .td-landing-card__media {
+  color: var(--cs-copper);
+}
+
+@media (max-width: 900px) {
+  .cs-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-orbit-panel {
+    justify-self: center;
+    max-width: 440px;
+  }
+}
+
+/* 页脚四列在桌面端给予更宽松的列宽比例 */
+@media (min-width: 992px) {
+  .td-site-footer__inner {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2.7fr);
+  }
+}
+
+.td-site-footer__column h2 {
+  color: var(--td-brand-copper);
+}

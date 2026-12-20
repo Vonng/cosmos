@@ -1,0 +1,251 @@
+{{- /* Interactive physics-computation lab shortcode.
+       Parameters:
+         id      (required): light-sharding | minkowski-cone | time-budget | fourier-wavepacket | chsh-game | entropy-reversibility | wolfram-ca | life-universe
+         title   (optional): custom heading
+         badge   (optional): short label e.g. "交互实验室 01"
+         caption (optional): bottom explanation / fallback summary
+       Renders clean output across HTML, Print, and Markdown/LLMS formats. */ -}}
+{{- $id := .Get "id" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $badge := .Get "badge" | default "交互实验室" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $body := strings.TrimSpace .Inner -}}
+{{- $format := lower (.Page.Store.Get "tdOutputFormat" | default "html") -}}
+
+{{- if eq $format "markdown" -}}
+> **[{{ $badge }}] {{ $title }}**
+{{- with $caption }}
+>
+> {{ . }}
+{{- end }}
+{{- with $body }}
+>
+> {{ . }}
+{{- end }}
+
+{{- else if eq $format "print" -}}
+<figure class="cs-lab cs-lab--print">
+  <figcaption class="cs-lab__header">
+    <span class="cs-lab__badge">{{ $badge }}</span>
+    <strong>{{ $title }}</strong>
+  </figcaption>
+  <p class="cs-lab__print-note">本交互仿真实验（<code>{{ $id }}</code>）请在网页版中实时操作。{{ with $caption }}{{ . }}{{ end }}</p>
+</figure>
+
+{{- else -}}
+{{- .Page.Store.Set "hasCosmosLab" true -}}
+<figure class="cs-lab" data-cosmos-lab="{{ $id }}">
+  <figcaption class="cs-lab__header">
+    <div class="cs-lab__title-row">
+      <span class="cs-lab__badge">{{ $badge }}</span>
+      {{- with $title }}<strong class="cs-lab__title">{{ . }}</strong>{{ end }}
+    </div>
+    {{- with $body }}<div class="cs-lab__hint">{{ $.Page.RenderString . }}</div>{{ end }}
+  </figcaption>
+
+  {{- if eq $id "light-sharding" -}}
+  <div class="cs-lab__controls" role="group" aria-label="光速分片仿真控件">
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn is-active" data-action="mode-einstein" aria-pressed="true">爱因斯坦局域分片（有限 c）</button>
+      <button type="button" class="cs-btn" data-action="mode-newton" aria-pressed="false">牛顿全局同步（c = ∞）</button>
+    </div>
+    <label class="cs-range">
+      <span>光速 c</span>
+      <input type="range" min="1" max="6" step="1" value="2" data-param="speed">
+      <output data-out="speed">2 格/步</output>
+    </label>
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="toggle-play">暂停</button>
+      <button type="button" class="cs-btn" data-action="pulse">触发事件</button>
+      <button type="button" class="cs-btn" data-action="reset">重置</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="360" aria-label="光速分片与邻域交换画布"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>同步机制</span><strong data-stat="mode">邻域 Halo 交换</strong></div>
+    <div class="cs-metric"><span>单步通信复杂度</span><strong data-stat="cost">O(4N) · 局域</strong></div>
+    <div class="cs-metric"><span>时钟步数</span><strong data-stat="tick">0</strong></div>
+    <div class="cs-metric"><span>并行安全窗</span><strong data-stat="lookahead">有 Lookahead</strong></div>
+  </div>
+
+  {{- else if eq $id "minkowski-cone" -}}
+  <div class="cs-lab__controls" role="group" aria-label="闵可夫斯基光锥控件">
+    <label class="cs-range cs-range--wide">
+      <span>观察者速度 v / c</span>
+      <input type="range" min="-80" max="80" step="1" value="0" data-param="beta">
+      <output data-out="beta">0.00 c</output>
+    </label>
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="preset-neg">-0.60 c</button>
+      <button type="button" class="cs-btn is-active" data-action="preset-zero">静止 0 c</button>
+      <button type="button" class="cs-btn" data-action="preset-pos">+0.60 c</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="380" aria-label="闵可夫斯基光锥与洛伦兹变换画布"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>类时间隔 (O → A)</span><strong data-stat="timelike">绝对先于（全参考系一致）</strong></div>
+    <div class="cs-metric"><span>类空间隔 (P ↔ Q)</span><strong data-stat="spacelike">同时发生（Δt' = 0）</strong></div>
+    <div class="cs-metric"><span>洛伦兹因子 γ</span><strong data-stat="gamma">1.000</strong></div>
+    <div class="cs-metric"><span>Lamport 偏序</span><strong data-stat="lamport">P ∥ Q（并发）</strong></div>
+  </div>
+
+  {{- else if eq $id "time-budget" -}}
+  <div class="cs-lab__controls" role="group" aria-label="四维速度预算圆控件">
+    <label class="cs-range cs-range--wide">
+      <span>飞船空间速度 v / c</span>
+      <input type="range" min="0" max="100" step="1" value="60" data-param="beta">
+      <output data-out="beta">0.60 c</output>
+    </label>
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="preset-0">静止 0c</button>
+      <button type="button" class="cs-btn" data-action="preset-866">半速时钟 0.866c</button>
+      <button type="button" class="cs-btn" data-action="preset-99">极速 0.99c</button>
+      <button type="button" class="cs-btn" data-action="preset-100">光子 1.00c</button>
+      <button type="button" class="cs-btn" data-action="toggle-play">暂停</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="340" aria-label="四维速度预算圆与固有时双时钟画布"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>空间移动预算 v/c</span><strong data-stat="vx">0.600</strong></div>
+    <div class="cs-metric"><span>内部演化预算 dτ/dt</span><strong data-stat="vt">0.800</strong></div>
+    <div class="cs-metric"><span>预算平方和</span><strong data-stat="sum">1.000 c²</strong></div>
+    <div class="cs-metric"><span>时间膨胀因子 γ</span><strong data-stat="gamma">1.250×</strong></div>
+  </div>
+
+  {{- else if eq $id "fourier-wavepacket" -}}
+  <div class="cs-lab__controls" role="group" aria-label="傅里叶双视图控件">
+    <label class="cs-range cs-range--wide">
+      <span>位置空间宽度 σₓ</span>
+      <input type="range" min="8" max="90" step="1" value="32" data-param="sigma">
+      <output data-out="sigma">σₓ = 3.2</output>
+    </label>
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="preset-narrow">极窄位置（尖脉冲）</button>
+      <button type="button" class="cs-btn is-active" data-action="preset-mid">均衡高斯包</button>
+      <button type="button" class="cs-btn" data-action="preset-wide">极纯动量（平面波）</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="330" aria-label="位置视图与动量视图傅里叶对偶画布"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>位置不确定度 Δx</span><strong data-stat="dx">3.20</strong></div>
+    <div class="cs-metric"><span>动量不确定度 Δp</span><strong data-stat="dp">0.156</strong></div>
+    <div class="cs-metric"><span>乘积 Δx · Δp</span><strong data-stat="prod">0.500 ℏ（下限锁定）</strong></div>
+    <div class="cs-metric"><span>同一份底层数据</span><strong data-stat="view">ψ(x) ⇄ φ(p)</strong></div>
+  </div>
+
+  {{- else if eq $id "chsh-game" -}}
+  <div class="cs-lab__controls" role="group" aria-label="CHSH 默契游戏与 Tsirelson 界控件">
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="regime-classical" aria-pressed="false">经典策略（≤ 2）</button>
+      <button type="button" class="cs-btn is-active" data-action="regime-quantum" aria-pressed="true">量子纠缠（≤ 2√2）</button>
+      <button type="button" class="cs-btn" data-action="regime-pr" aria-pressed="false">假想 PR 盒子（= 4）</button>
+    </div>
+    <label class="cs-range">
+      <span>测量夹角 θ</span>
+      <input type="range" min="0" max="90" step="1" value="45" data-param="angle">
+      <output data-out="angle">45°</output>
+    </label>
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="sample">采样 200 局</button>
+      <button type="button" class="cs-btn" data-action="reset">清零统计</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="340" aria-label="CHSH 得分标尺与不可通信统计画布"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>理论 CHSH 得分 S</span><strong data-stat="score">2.828</strong></div>
+    <div class="cs-metric"><span>胜率（理论）</span><strong data-stat="winrate">85.4%</strong></div>
+    <div class="cs-metric"><span>鲍勃单边“向上”占比</span><strong data-stat="marginal">50.0%（纯噪声）</strong></div>
+    <div class="cs-metric"><span>通信复杂度状态</span><strong data-stat="regime">信息因果性安全区</strong></div>
+  </div>
+
+  {{- else if eq $id "entropy-reversibility" -}}
+  <div class="cs-lab__controls" role="group" aria-label="微观可逆与熵增打散控件">
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="toggle-play">暂停</button>
+      <button type="button" class="cs-btn" data-action="reverse-exact">理想速度反向（精确回滚）</button>
+      <button type="button" class="cs-btn" data-action="reverse-noisy">加 1 比特扰动后反向</button>
+      <button type="button" class="cs-btn" data-action="reset">恢复低熵初态</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="340" aria-label="双室粒子弹性碰撞与时间反演画布"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>左室 / 右室粒子</span><strong data-stat="split">64 / 0</strong></div>
+    <div class="cs-metric"><span>宏观粗粒熵 S</span><strong data-stat="entropy">0.00 bits</strong></div>
+    <div class="cs-metric"><span>演化方向</span><strong data-stat="dir">正向演化 →</strong></div>
+    <div class="cs-metric"><span>底层信息守恒</span><strong data-stat="info">零 DELETE</strong></div>
+  </div>
+
+  {{- else if eq $id "wolfram-ca" -}}
+  <div class="cs-lab__controls" role="group" aria-label="Wolfram 元胞自动机控件">
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn is-active" data-action="rule-110">Rule 110（图灵完备）</button>
+      <button type="button" class="cs-btn" data-action="rule-30">Rule 30（混沌随机）</button>
+      <button type="button" class="cs-btn" data-action="rule-90">Rule 90（分形）</button>
+      <button type="button" class="cs-btn" data-action="rule-184">Rule 184（守恒流）</button>
+    </div>
+    <label class="cs-range">
+      <span>规则号 (0–255)</span>
+      <input type="range" min="0" max="255" step="1" value="110" data-param="rule">
+      <output data-out="rule">Rule 110</output>
+    </label>
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="toggle-seed">切换随机初态</button>
+      <button type="button" class="cs-btn" data-action="toggle-play">暂停</button>
+      <button type="button" class="cs-btn" data-action="reset">重新演算</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="380" aria-label="Wolfram 一维元胞自动机演化画布"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>当前规则</span><strong data-stat="rule">Rule 110</strong></div>
+    <div class="cs-metric"><span>8 比特查表</span><strong data-stat="bits">01101110</strong></div>
+    <div class="cs-metric"><span>Wolfram 分类</span><strong data-stat="wclass">Class IV · 复杂边缘</strong></div>
+    <div class="cs-metric"><span>已演化代数</span><strong data-stat="gen">0</strong></div>
+  </div>
+
+  {{- else if eq $id "life-universe" -}}
+  <div class="cs-lab__controls" role="group" aria-label="康威生命游戏微型宇宙控件">
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn is-active" data-action="preset-gun">滑翔机枪（Gosper）</button>
+      <button type="button" class="cs-btn" data-action="preset-gliders">双滑翔机对撞</button>
+      <button type="button" class="cs-btn" data-action="preset-pulsar">脉冲星振荡子</button>
+      <button type="button" class="cs-btn" data-action="preset-soup">随机原初汤</button>
+    </div>
+    <div class="cs-lab__btn-group">
+      <button type="button" class="cs-btn" data-action="toggle-play">暂停</button>
+      <button type="button" class="cs-btn" data-action="step">单步 +1</button>
+      <button type="button" class="cs-btn" data-action="clear">清空</button>
+    </div>
+  </div>
+  <div class="cs-lab__stage">
+    <canvas class="cs-lab__canvas" width="760" height="360" aria-label="康威生命游戏交互画布，可点击绘制细胞"></canvas>
+  </div>
+  <div class="cs-lab__telemetry" data-telemetry aria-live="polite">
+    <div class="cs-metric"><span>规则复杂度</span><strong data-stat="rule">B3/S23（8 邻居）</strong></div>
+    <div class="cs-metric"><span>理论光速上限</span><strong data-stat="cmax">1 格/代（斜向 c/4 滑翔机）</strong></div>
+    <div class="cs-metric"><span>当前代数</span><strong data-stat="gen">0</strong></div>
+    <div class="cs-metric"><span>活跃细胞数</span><strong data-stat="pop">0</strong></div>
+  </div>
+  {{- end -}}
+
+  {{- with $caption }}
+  <p class="cs-lab__caption">{{ . }}</p>
+  {{- end }}
+  <noscript>
+    <p class="cs-lab__noscript">本交互仿真需要启用浏览器 JavaScript；上方文字与正文推导完整保留了所有物理与计算结论。</p>
+  </noscript>
+</figure>
+{{- end -}}

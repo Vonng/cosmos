@@ -1,0 +1,174 @@
+sections:
+  - type: cosmos-hero
+    key: hero
+    partial: landing/cosmos-hero.html
+  - metrics
+  - type: cosmos-sandbox
+    key: sandbox
+    partial: landing/cosmos-sandbox.html
+  - type: cards
+    key: volumes
+  - type: cards
+    key: questions
+  - faq
+
+hero:
+  eyebrow: 计算物理学 · 分布式系统 · 宇宙架构
+  title: 宇宙的计算本质
+  subtitle: 假如你是宇宙架构师
+  lead: 假如甲方拍下一份需求单：10⁸⁰ 个活跃节点、930 亿光年跨度、连续运行 138 亿年零停机——不要管宿主机长什么样，从计算的硬约束出发，倒推每一条物理定律为何非得如此设计。
+  note: 全站收录七卷学科剖析、架构总蓝图与 8 个可交互物理仿真实验。
+  actions:
+    - label: 阅读总宣言
+      url: manifesto/
+      icon: fa-solid fa-compass-drafting
+      style: primary
+    - label: 浏览架构总蓝图
+      url: blueprint/
+      icon: fa-solid fa-sitemap
+      style: ghost
+    - label: 交互实验室
+      url: labs/
+      icon: fa-solid fa-flask
+      style: ghost
+  orbit:
+    title: 宇宙架构七卷与总纲轨道图
+    desc: 八个节点环绕宇宙引擎的核心命题：总宣言与七个物理学学科分支。点击任意节点即可进入对应卷目。
+    center:
+      kicker: COMPUTATION
+      title: 宇宙引擎
+      sub: 七卷 · 八实验室
+    items:
+      - { meta: 总纲, mark: 宣, label: 总宣言 · 假如你是宇宙架构师, question: 物理学拿走的不是一致性，而是免费的全局视角。, url: manifesto/, x: 300, y: 76 }
+      - { meta: 卷一, mark: 光, label: 卷一 · 相对论与时空, question: 为什么要有光速？限速如何把全局同步拆成局域分片？, url: relativity/, x: 458, y: 142 }
+      - { meta: 卷二, mark: 量, label: 卷二 · 量子力学, question: 为什么微观态只有 move 没有 Clone，人却能共享世界？, url: quantum/, x: 524, y: 300 }
+      - { meta: 卷三, mark: 场, label: 卷三 · 规范场与账本, question: 138 亿年不跑对账脚本，局域汇率如何长出四大基本力？, url: fields/, x: 458, y: 458 }
+      - { meta: 卷四, mark: 熵, label: 卷四 · 热力学与信息, question: 底层演化没有 DELETE，为何时间之箭不可逆且擦除必发热？, url: thermodynamics/, x: 300, y: 524 }
+      - { meta: 卷五, mark: 涌, label: 卷五 · 复杂性与涌现, question: 极简元胞规则如何跑出不可压缩的宇宙，为何无法快进预测？, url: complexity/, x: 142, y: 458 }
+      - { meta: 卷六, mark: 洞, label: 卷六 · 引力与全息, question: 质量为何压弯时空、拖慢时钟，黑洞为何按表面积存比特？, url: gravity/, x: 76, y: 300 }
+      - { meta: 卷七, mark: 始, label: 卷七 · 宇宙学与初态, question: 低熵创世快照从何而来，物理常数是谁调的参？, url: cosmology/, x: 142, y: 142 }
+
+metrics:
+  eyebrow: 甲方需求单 · 宇宙引擎 SLA
+  title: 逼出所有物理定律的四组硬约束
+  desc: 任何带过大型分布式系统的工程师扫一眼这份规格书，都会立刻明白：单机全局锁模型在这里一秒都活不下去。
+  items:
+    - value: "10⁸⁰"
+      label: 活跃原子级节点
+      note: 可观测宇宙重子数量级
+    - value: "930 亿光年"
+      label: 集群空间跨度
+      note: 可观测宇宙共动直径
+    - value: "138 亿年"
+      label: 零停机连续运行
+      note: 无停服维护、无全服对账
+    - value: "299,792 km/s"
+      label: 信息传播上限 c
+      note: 把全局同步砍成邻域边界交换
+
+sandbox:
+  eyebrow: 首屏实时实验 · 第一刀
+  title: 为什么必须有光速？亲自试一试
+  desc: 点击网格中任意节点注入一次引力或电磁扰动。对比牛顿式的“无限光速全局同步”与爱因斯坦式的“有限光速邻域分片”，观察通信开销与因果波前的天壤之别。
+  more_label: 深入阅读《为什么要有光速？》
+  more_url: relativity/speed-of-light/
+
+volumes:
+  eyebrow: 总宣言 · 七卷 · 通论
+  title: 七卷学科架构与通论总纲
+  text: 一篇总宣言、七卷按物理学科拆解的核心架构剖析，以及横跨七卷的通论总纲。可以顺卷通读，也可以从你最困惑的物理谜题直接切入。
+  columns: 3
+  class: cs-home-cards
+  items:
+    - meta: 序 · 视角与边界
+      title: 总宣言：宇宙架构师
+      desc: 从 10⁸⁰ 节点的规格书出发，阐明计算视角的价值、三级映射判据，以及它不是什么。
+      url: manifesto/
+    - meta: 卷一 · 时空分片
+      title: 相对论与时空架构
+      desc: 为什么要有光速？没有全局时钟的世界如何靠光锥偏序、固有时预算与 TrueTime 运行。
+      url: relativity/
+    - meta: 卷二 · 微观状态机
+      title: 量子力学与状态机
+      desc: 驳斥“视锥剔除”误区，拆解傅里叶双视图、Move 语义、环境广播与纠缠双锁。
+      url: quantum/
+    - meta: 卷三 · 分布式账本
+      title: 规范场与局域账本
+      desc: 能量守恒不是全局 assert，电磁场记下在途动量，去掉全局配置后长出四大基本力。
+      url: fields/
+    - meta: 卷四 · 能耗与时间之箭
+      title: 热力学与信息物理
+      desc: 底层指令集没有真正的 DELETE，擦除 1 比特必付热量，算力与存储皆有物理天花板。
+      url: thermodynamics/
+    - meta: 卷五 · 规则与不可约性
+      title: 复杂系统与计算涌现
+      desc: 从 Wolfram 元胞自动机与生命游戏出发，看极简局域代码如何涌现不可压缩的世界。
+      url: complexity/
+    - meta: 卷六 · 时空负载与存储
+      title: 引力、黑洞与全息存储
+      desc: 质量压弯时空网格与本地时钟，事件视界充当单向防火墙，三维空间信息按面积计费。
+      url: gravity/
+    - meta: 卷七 · 冷启动与调参
+      title: 宇宙学与初始条件
+      desc: 追问低熵创世快照、暴胀广播、运行时拓扑扩容，以及物理常数精细调节的计算解释。
+      url: cosmology/
+    - meta: 通论 · 综合与批判
+      title: 通论：架构师总纲
+      desc: 汇总全站宇宙禁令清单、三级映射边界、地火跨星分布式架构，并回到马斯克的赌局。
+      url: synthesis/
+
+questions:
+  eyebrow: 直击核心问题
+  title: 从八个最反直觉的“为什么”切入
+  text: 每一篇子章节都直接抛出一个尖锐的架构设计问题，辅以公式、图表与可操作的实时仿真实验。
+  columns: 4
+  class: cs-home-cards
+  items:
+    - title: 为什么要有光速？
+      desc: 限速不是为了防超速，而是让空间能够分片、让局部更新成立的唯一前提。
+      icon: fa-solid fa-bolt
+      url: relativity/speed-of-light/
+    - title: 为何高速运动时间变慢？
+      desc: 没有特殊限流分支，只是一条空间速度与内部时钟共享固定预算的圆方程。
+      icon: fa-solid fa-clock
+      url: relativity/time-dilation/
+    - title: 为何位置动量不可兼准？
+      desc: 二者并非两份独立数据，而是同一个波函数在傅里叶变换下的两种互补视图。
+      icon: fa-solid fa-wave-square
+      url: quantum/uncertainty-fourier/
+    - title: 不可克隆如何共享世界？
+      desc: 底层量子态只有 move 语义，公共现实由环境退相干拓印的海量经典副本搭起。
+      icon: fa-solid fa-clone
+      url: quantum/no-cloning-darwinism/
+    - title: 为何纠缠不能超光速传信？
+      desc: 微因果性与不可通信封死信道，信息因果性将跨区默契卡死在 2√2 红线。
+      icon: fa-solid fa-lock
+      url: quantum/entanglement-locks/
+    - title: 为什么宇宙中会有“力”？
+      desc: 拒绝全宇宙统一相位配置后，相邻节点之间的“汇率表”本身就成了物理场。
+      icon: fa-solid fa-arrows-left-right
+      url: fields/gauge-exchange/
+    - title: 为何碎杯不会自己拼回？
+      desc: 引擎底层永不执行 DELETE，只是把回滚密钥撕碎撒进亿万环境粒子的关联里。
+      icon: fa-solid fa-hourglass-half
+      url: thermodynamics/no-delete-arrow/
+    - title: 为何宇宙不能快进预测？
+      desc: 哪怕规则只有 8 条比特翻转表，计算不可约性也决定了没有比运行它更快的捷径。
+      icon: fa-solid fa-cubes
+      url: complexity/wolfram-irreducibility/
+
+faq:
+  eyebrow: 阅读前说明
+  title: 这套理论是什么，又不是什么
+  items:
+    - question: 这意味着我们真的活在《黑客帝国》或超级计算机里吗？
+      answer: 不一定，而且本站并不试图“证明”宿主机的存在。结构上的相似证明不了外面有台显卡服务器；恰恰相反，量子纠缠在经典计算机上极难模拟。本站的核心猜想更务实：任何大到装下亿万星系、长寿到演化出观察者的自洽世界，无论外面有没有架构师，规模本身都会把底层约束推向同一方向。详见[总宣言](manifesto/)与[回到马斯克的赌局](synthesis/simulation-wager/)。
+      open: true
+    - question: 物理定律与分布式系统之间的类比有多严谨？
+      answer: 有强有弱，绝不混为一谈。全站采用三级边界标定：**A 级**（结构约束同构）指两侧共享可形式化的数学偏序、对易或信息论界限（如光锥与 Lamport 偏序、Landauer 擦除能耗）；**B 级**（架构权衡同源）指二者在规模约束下被迫采取同构的工程取舍（如局域守恒与 Escrow 额度）；**C 级**（直觉隐喻）仅用于建立直觉并显式写明失效边界（如质量与“算力降频”）。完整判据见[方法论与映射边界](synthesis/methodology-boundaries/)。
+    - question: 它和物理学教材或 Wolfram《A New Kind of Science》是什么关系？
+      answer: 本站不能替代严谨的物理教科书或论文，也不是对 Wolfram 理论的盲从复述。我们吸收了 Wolfram 的计算等价性与计算不可约性、Wheeler 的“It from Bit”、Deutsch 的构造子理论，以及 Lamport、Chandy、Zurek、Landauer 等人的经典工作，但始终用一线系统架构师的视角重读这些定律，并在每一篇里明说“类比到哪里为止”。
+    - question: 页面里的动画与仿真实验会拖慢阅读或依赖外部 CDN 吗？
+      answer: 不会。所有 8 个交互实验室全部用本地原生 Canvas 与零依赖脚本实现，按页按需加载，不请求任何外部资源；自动适配浅色/深色与六套视觉预设，尊重系统“减少动态效果”偏好，并提供暂停控制与无脚本/打印静态摘要。你也可以直接访问[交互实验室总汇](labs/)集中体验。
+    - question: 如何高效浏览和搜索全站？
+      answer: 按 `⌘ K`（Windows/Linux 为 `Ctrl K`）或 `/` 打开本地全文搜索，按 `\` 打开命令面板；按 `'` 查看全部 29 个单键快捷键（`j`/`k` 跳节，`q`/`e` 翻页，`z` 禅定阅读，`t` 切换预设，`y` 切换明暗）。全站同步提供打印版与面向 AI 的 Markdown / `llms.txt` 输出。

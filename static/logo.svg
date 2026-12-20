@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cs-ring" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563a8"/>
+      <stop offset="1" stop-color="#c97b36"/>
+    </linearGradient>
+    <linearGradient id="cs-cone" x1="64" y1="22" x2="64" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82c4" stop-opacity=".28"/>
+      <stop offset="0.5" stop-color="#c97b36" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#3b82c4" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="52" stroke="url(#cs-ring)" stroke-width="3.2"/>
+  <circle cx="64" cy="64" r="34" stroke="url(#cs-ring)" stroke-width="1.6" stroke-dasharray="4 5" stroke-opacity=".75"/>
+  <path d="M36 28 L92 28 L64 64 L92 100 L36 100 L64 64 Z" fill="url(#cs-cone)" stroke="#2563a8" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="64" cy="28" rx="28" ry="6.5" stroke="#2563a8" stroke-width="2"/>
+  <ellipse cx="64" cy="100" rx="28" ry="6.5" stroke="#c97b36" stroke-width="2"/>
+  <line x1="20" y1="64" x2="108" y2="64" stroke="#c97b36" stroke-width="1.6" stroke-dasharray="3 4"/>
+  <circle cx="64" cy="64" r="6.5" fill="#c97b36"/>
+  <circle cx="64" cy="12" r="4" fill="#2563a8"/>
+  <circle cx="116" cy="64" r="4" fill="#c97b36"/>
+  <circle cx="64" cy="116" r="4" fill="#2563a8"/>
+  <circle cx="12" cy="64" r="4" fill="#c97b36"/>
+</svg>
